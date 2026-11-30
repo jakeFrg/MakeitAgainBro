@@ -390,6 +390,7 @@
   // Pantalla de inicio y sus paneles.
   const startScreen       = $('#startScreen');
   const mainMenu          = $('#mainMenu');
+  const levelsPanel       = $('#levelsPanel');
   const creditsPanel      = $('#creditsPanel');
   const finalCreditsPanel = $('#finalCreditsPanel');
   const finalCreditsScroll = $('#finalCreditsScroll');
@@ -397,7 +398,7 @@
   const leaderboardScreen = $('#leaderboardScreen');
   const welcomeFlow       = $('#welcomeFlow');
   const storyIntro        = $('#storyIntro');
-  const panels = [mainMenu, creditsPanel, finalCreditsPanel, settingsScreen, leaderboardScreen, welcomeFlow, storyIntro];
+  const panels = [mainMenu, levelsPanel, creditsPanel, finalCreditsPanel, settingsScreen, leaderboardScreen, welcomeFlow, storyIntro];
 
   // Introducción de historia.
   const storyLabel     = $('#storySceneLabel');
@@ -1052,8 +1053,25 @@ if (mainMenu && !mainMenu.hidden) {
      8. CRÉDITOS, OPCIONES Y LEADERBOARD
      ========================================================================== */
 
-  function openCredits() {
-    showOnly(creditsPanel);
+  function openLevels() {
+    showOnly(levelsPanel);
+  }
+
+  // Inicia un nivel elegido en la galería: primero sus cómics y después el nivel.
+  function startLevelFromGallery(index) {
+    document.body.classList.remove('welcome-screen-active');
+    document.body.classList.remove('practice-mode');
+    stopMenuMusic();
+    document.dispatchEvent(new Event('rhythm:stop'));
+    const goLevel = () => {
+      startScreen.hidden = true;
+      document.body.classList.remove('story-transition');
+      document.dispatchEvent(new CustomEvent('rhythm:gallery-level', {detail:{index}}));
+    };
+    if (index === 0) startDialogueComic(INTRO_COMIC, 'intro', goLevel);
+    else if (index === 1) startComic2(() => startComic25(goLevel));
+    else if (index === 2) startComic3(() => startComic35(goLevel));
+    else if (index === 3) startComic4(() => startComic45(goLevel));
   }
 
   function openLeaderboard() {
@@ -1138,7 +1156,12 @@ if (mainMenu && !mainMenu.hidden) {
     $('#welcomeSettingsButton').addEventListener('click',()=>{settingsReturnToWelcome=true;openSettings();});
     $('#playerNameInput').addEventListener('input',()=>$('#welcomeNameError').hidden=true);
     $('#openLeaderboardButton').addEventListener('click', openLeaderboard);
-    $('#creditsButton').addEventListener('click', openCredits);
+    $('#levelsButton').addEventListener('click', openLevels);
+    $('#backFromLevels').addEventListener('click', showMainMenu);
+    document.querySelectorAll('[data-level]').forEach(button => {
+      button.addEventListener('click', () => startLevelFromGallery(Number(button.dataset.level)));
+    });
+    document.addEventListener('rhythm:gallery-exit', showMainMenu);
     $('#openSettingsButton').addEventListener('click', openSettings);
 
     // Botón de reiniciar: sale de la práctica y vuelve al menú (game.js también reinicia la partida).

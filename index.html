@@ -104,7 +104,7 @@
           <button id="practiceButton" type="button"><img src="ART/Menu/BotonP.png" alt="Práctica"></button>
           <button id="openLeaderboardButton" type="button"><img src="ART/Menu/BotonL.png" alt="Leaderboard"></button>
           <button id="openSettingsButton" type="button"><img src="ART/Menu/BotonO.png" alt="Opciones"></button>
-          <button id="creditsButton" type="button"><img src="ART/Menu/BotonC.png" alt="Créditos"></button>
+          <button id="levelsButton" type="button"><img src="ART/Menu/BotonC.png" alt="Niveles"></button>
           <button id="exitButton" type="button"><img src="ART/Menu/BotonS.png" alt="Salir"></button>
           <h3 class="menu-version">v1.0</h3>
         </nav>
@@ -210,6 +210,20 @@
         <p id="storySceneText"></p>
         <span id="storyContinueHint" class="story-continue-hint">HAZ CLIC PARA CONTINUAR</span>
       </div>
+
+      <!-- Selector de niveles: galería con fondo ART/Menu/Fondo.jpg. -->
+      <section class="levels-panel" id="levelsPanel" aria-label="Selector de niveles" hidden>
+        <header class="settings-header">
+          <button id="backFromLevels" class="settings-back" type="button">← VOLVER</button>
+          <h2>NIVELES</h2>
+        </header>
+        <div class="levels-gallery">
+          <button type="button" data-level="0"><span>NIVEL 01</span><strong>TUTORIAL · PRODIGIO</strong><small>Cómic inicial + nivel</small></button>
+          <button type="button" data-level="1"><span>NIVEL 02</span><strong>NO ME DIGAS QUE NO</strong><small>Cómics 2 y 2.5 + nivel</small></button>
+          <button type="button" data-level="2"><span>NIVEL 03</span><strong>ME GUSTAN LOQUITAS</strong><small>Cómics 3 y 3.5 + nivel</small></button>
+          <button type="button" data-level="3"><span>NIVEL 04</span><strong>HAZLO OTRA VEZ</strong><small>Cómics 4 y 4.5 + nivel</small></button>
+        </div>
+      </section>
 
       <!-- Créditos. -->
       <div class="start-card credits-panel" id="creditsPanel" hidden>

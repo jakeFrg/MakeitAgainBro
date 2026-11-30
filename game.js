@@ -141,6 +141,7 @@
   let storyPlaylistReady = Promise.resolve([]);
   let storyCampaignActive = false;
   let storyStageIndex = -1;
+  let galleryLevelActive = false;
   const laneResultTimers = new Map();
   let customSongSelected = false;
   let customChartSelected = false;
@@ -952,6 +953,7 @@
     songAudio.muted = countdownWasMuted;
     storyCampaignActive = false;
     storyStageIndex = -1;
+    galleryLevelActive = false;
     stage.removeAttribute('data-scenario');
     document.body.removeAttribute('data-scenario');
     running = false;
@@ -1028,6 +1030,14 @@
     }, 650);
   }
 
+  // Sale de un nivel iniciado desde la galería y devuelve el control al menú.
+  function finishGalleryLevel() {
+    message.hidden = true;
+    concertResultScreen.hidden = true;
+    reset();
+    document.dispatchEvent(new Event('rhythm:gallery-exit'));
+  }
+
   // Muestra resultados asociados al concierto actual; el tutorial no usa esta pantalla.
   function showResults(outcome, accuracy, grade) {
     const isCampaignConcert = storyCampaignActive && storyStageIndex > 0;
@@ -1040,7 +1050,9 @@
     const title = isCampaignConcert ? (passed ? 'VICTORIA' : 'DERROTA') : (outcome === 'defeat' ? 'DERROTA' : 'NIVEL COMPLETADO');
     const reason = !passed ? (outcome !== 'defeat' ? 'SE REQUIERE 70% DE DESEMPEÑO O 80% DE PRECISIÓN' : 'DESEMPEÑO AGOTADO') : '';
     const nextStageIndex = storyCampaignActive && storyStageIndex + 1 < storyPlaylist.length ? storyStageIndex + 1 : -1;
-    const resultAction = !storyCampaignActive
+    const resultAction = galleryLevelActive
+      ? '<button id="galleryMenuButton" class="replay-level-button" type="button">MENÚ</button>'
+      : !storyCampaignActive
       ? `<button id="replayLevelButton" class="replay-level-button" type="button">↻ REPETIR PARTIDA</button>`
       : passed
         ? '<small class="continue-hint">HAZ CLIC PARA CONTINUAR</small>'
@@ -1082,6 +1094,14 @@
       message.querySelector('#replayLevelButton').addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); start(); }, {once:true});
       message.style.cursor = '';
       setFeedback(outcome === 'defeat' ? 'DERROTA · DESEMPEÑO AGOTADO' : 'NIVEL COMPLETADO', outcome === 'defeat' ? '#ff687e' : undefined);
+      return;
+    }
+    if (galleryLevelActive) {
+      message.querySelector('#galleryMenuButton').addEventListener('click', event => {
+        event.preventDefault(); event.stopPropagation(); finishGalleryLevel();
+      }, {once:true});
+      message.style.cursor = 'default';
+      setFeedback(outcome === 'defeat' ? 'DERROTA' : 'NIVEL COMPLETADO', outcome === 'defeat' ? '#ff687e' : undefined);
       return;
     }
     if (!passed) {
@@ -1140,7 +1160,7 @@
     }else if(!isPracticeMode())saveRunToProfile(outcome,accuracy);
 
     // El tutorial introductorio siempre avanza al cómic y al primer concierto.
-    if (storyCampaignActive && storyStageIndex === 0) {
+    if (storyCampaignActive && storyStageIndex === 0 && !galleryLevelActive) {
       message.hidden = true;
       message.textContent = '';
       message.classList.remove('results', 'defeat', 'audio-prompt');
@@ -1622,6 +1642,11 @@
     document.addEventListener('rhythm:next-stage', () => {
       const nextIndex = storyStageIndex + 1;
       if (nextIndex >= 0 && nextIndex < storyPlaylist.length) startStoryCampaignStage(nextIndex);
+    });
+    document.addEventListener('rhythm:gallery-level', event => {
+      galleryLevelActive = true;
+      campaignRun = {score:0,hits:0,misses:0,bestCombo:0};
+      startStoryCampaignStage(event.detail?.index || 0);
     });
     document.addEventListener('rhythm:practice', () => {
       leadMs = getDifficultyConfig().leadMs;

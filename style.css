@@ -375,7 +375,7 @@ button, select { font: inherit; }
 #practiceButton        { top: 590px; left: 735px; }
 #openLeaderboardButton { top: 680px; left: 735px; }
 #openSettingsButton    { top: 770px; left: 735px; }
-#creditsButton         { top: 860px; left: 735px; }
+#levelsButton          { top: 860px; left: 735px; }
 #exitButton            { top: 950px; left: 735px; }
 
 /* Animacion de Botones */
@@ -420,6 +420,46 @@ button, select { font: inherit; }
   cursor: pointer;
 }
 .credits-back:hover, .credits-back:focus-visible { color: #12142d; background: #50e7f2; outline: none; }
+
+/* Galería del selector de niveles, con Fondo.jpg a pantalla completa. */
+.levels-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: auto;
+  padding: clamp(24px, 4cqw, 60px);
+  color: #f6edcf;
+  background: #080a16 url("ART/Menu/Fondo.jpg") center / cover no-repeat;
+  font-family: "Courier New", monospace;
+}
+.levels-panel[hidden] { display: none; }
+.levels-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2cqw, 28px);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.levels-gallery button {
+  display: grid;
+  gap: 8px;
+  padding: clamp(16px, 2.5cqw, 30px);
+  border: 2px solid #50e7f2;
+  color: #fff6db;
+  background: #12142ddd;
+  cursor: pointer;
+  text-align: left;
+  transition: transform .18s ease, filter .18s ease;
+}
+.levels-gallery button:hover, .levels-gallery button:focus-visible {
+  transform: translateY(-4px);
+  filter: brightness(1.15);
+  outline: none;
+}
+.levels-gallery button span { color: #50e7f2; font-weight: 900; letter-spacing: 2px; }
+.levels-gallery button strong { font-size: clamp(15px, 2cqw, 24px); }
+.levels-gallery button small { color: #dedaf2; }
+@media (max-width: 900px) { .levels-gallery { grid-template-columns: 1fr; } }
 
 /* Introducción del modo historia: el color del marco cambia según la escena (data-scene). */
 .story-intro {
