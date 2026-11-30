@@ -729,21 +729,114 @@ button, select { font: inherit; }
   color: #f4eddd;
   font: 700 clamp(12px, 1.5cqw, 24px)/1.8 'Silkscreen', 'Courier New', monospace;
   text-align: center;
-  animation: final-credits-roll 28s linear forwards;
+  animation: final-credits-roll 44s linear forwards;
 }
-.final-credits p { margin: 0 0 1.2em; }
 .final-credits-title {
-  color: #ffd65a;
-  font-size: 1.6em;
-  letter-spacing: .16em;
+  display: block;
+  width: 800px;
+  max-width: 290%;
+  height: auto;
+  margin: 0 auto 40px;
+  object-fit: contain;
 }
-.final-credits-end { color: #50e7f2; }
+.final-credits-item-name {
+  color: #ffffff;
+  font-size: 1.2em;
+  letter-spacing: .12em;
+  text-align: center;
+  text-shadow: 4px 2px 0 #585858;
+}
+
+.final-credits-item-title {
+  color: #ff4db8;
+  font-size:2.9em;
+  letter-spacing: .16em;
+  text-shadow: 7px 8px   6px #5e155a;
+  text-align: center;
+}
+
+.final-credits-dancers {
+  display: flex !important;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 20px;
+  width: 100%;
+  min-height: 300px;
+  position: relative;
+  z-index: 10;
+}
+.final-credits-mimao {
+  display: block !important;
+  position: relative;
+  width: 280px;
+  height: 375px;
+  flex-shrink: 0;
+
+  background-repeat: no-repeat;
+  background-size: 1600% 100%;
+  background-position: 0 0;
+
+  image-rendering: pixelated;
+  animation: credits-mimao-bailando 2.5s steps(16, jump-none) infinite;
+}
+
+.mimao-1 {
+  background-image: url("./ART/assets/MIMAOV1Baile.png");
+}
+
+.mimao-2 {
+  background-image: url("./ART/assets/MIMAOV2Baile.png");
+}
+
+.mimao-3 {
+  background-image: url("./ART/assets/MIMAOV3Baile.png");
+}
+
+@keyframes credits-mimao-bailando {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 100% 0;
+  }
+}
+.final-credits-end { 
+  color: #50e7f2;
+  font-size: 4.6em;}
+
+  .final-credits-logo {
+  display:block;
+  width:740px;
+  height:740px;
+  object-fit:contain;
+  margin:0 auto 8px
+}
+.final-credits-members {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 30px;
+  width: 100%;
+  margin: 0 auto 40px;
+}
+
+.final-credits-members img {
+  display: block;
+  width: 560px;
+  height: 400px;
+  object-fit: contain;
+  object-position: bottom;
+  image-rendering: pixelated;
+  flex: 0 0 360px;
+}
+
 .final-credits-hint {
-  position: absolute;
+  text-align: center;
   bottom: 4cqh;
   color: #ffd65a;
-  font: 800 clamp(10px, .8cqw, 16px)/1.2 'Silkscreen', 'Courier New', monospace;
-  letter-spacing: .12em;
+  font: 800 clamp(20px, .8cqw, 16px)/1.2 'Silkscreen', 'Courier New', monospace;
+  letter-spacing: .12em
 }
 @keyframes final-credits-roll {
   0%, 10% { transform: translateY(5cqh); } /* Se queda quieto un momento */
@@ -1935,3 +2028,4 @@ body.practice-mode .practice-return { top:58px; left:14px; right:auto; }
 .leaderboard-table tbody tr:first-child .leaderboard-score { color:#ffd65a; }
 
 .menu-version { position: absolute; z-index: 20; bottom: -40px; right: 0px; color: #fff; font-size: 40px; letter-spacing: .12em; text-shadow: 0 0 4px #000; }
+

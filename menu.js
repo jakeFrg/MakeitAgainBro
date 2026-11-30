@@ -986,6 +986,9 @@ if (mainMenu && !mainMenu.hidden) {
   // Muestra un cómic por viñetas inmediatamente (sin pantallas intermedias).
   // El fundido a negro ya lo hizo game.js al terminar el nivel.
   function startDialogueComic(def, flow, onComplete) {
+    // Detener la música del menú al abrir una viñeta
+    stopMenuMusic();
+
     startScreen.hidden = false;
     showOnly(storyIntro);
     comicFlow = flow;
@@ -996,7 +999,7 @@ if (mainMenu && !mainMenu.hidden) {
     document.body.classList.remove('story-transition');
     renderDialogueComic(true);
   }
-
+  
   // Progresión Nivel 1 → Cómic 2 → Cómic 2.5 → Nivel 2, sin nada en medio.
   function startComic2(onComplete) {
     startDialogueComic(COMIC_2, 'comic2', onComplete);
@@ -1164,7 +1167,8 @@ if (mainMenu && !mainMenu.hidden) {
         const key = button.dataset.devComic;
         if (key === 'menu') { showMainMenu(); return; }
         const chosen = devComics[key];
-        if (chosen) startDialogueComic(chosen[0], chosen[1], showMainMenu);
+        const onComplete = key === '5' ? showFinalCredits : showMainMenu;
+        startDialogueComic(chosen[0], chosen[1], onComplete);
       });
     });
     document.addEventListener('rhythm:comic', event => {
