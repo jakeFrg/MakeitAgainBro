@@ -1050,13 +1050,14 @@
     const title = isCampaignConcert ? (passed ? 'VICTORIA' : 'DERROTA') : (outcome === 'defeat' ? 'DERROTA' : 'NIVEL COMPLETADO');
     const reason = !passed ? (outcome !== 'defeat' ? 'SE REQUIERE 70% DE DESEMPEÑO O 80% DE PRECISIÓN' : 'DESEMPEÑO AGOTADO') : '';
     const nextStageIndex = storyCampaignActive && storyStageIndex + 1 < storyPlaylist.length ? storyStageIndex + 1 : -1;
+    const menuButton = '<br><button id="menuReturnButton" class="replay-level-button" type="button">MENÚ</button>';
     const resultAction = galleryLevelActive
-      ? '<button id="galleryMenuButton" class="replay-level-button" type="button">MENÚ</button>'
+      ? menuButton
       : !storyCampaignActive
-      ? `<button id="replayLevelButton" class="replay-level-button" type="button">↻ REPETIR PARTIDA</button>`
+      ? `<button id="replayLevelButton" class="replay-level-button" type="button">↻ REPETIR PARTIDA</button>${menuButton}`
       : passed
-        ? '<small class="continue-hint">HAZ CLIC PARA CONTINUAR</small>'
-        : '<small class="continue-hint">ELIGE CÓMO CONTINUAR</small><button id="retryConcertButton" class="replay-level-button" type="button">↻ REPETIR CONCIERTO</button><button id="restartStoryButton" class="replay-level-button" type="button">↶ VOLVER AL PRIMER CONCIERTO</button>';
+        ? `<small class="continue-hint">HAZ CLIC PARA CONTINUAR</small>${menuButton}`
+        : `<small class="continue-hint">ELIGE CÓMO CONTINUAR</small><button id="retryConcertButton" class="replay-level-button" type="button">↻ REPETIR CONCIERTO</button><button id="restartStoryButton" class="replay-level-button" type="button">↶ VOLVER AL PRIMER CONCIERTO</button>${menuButton}`;
     const resultRows = [
       ['PUNTUACIÓN FINAL', score],
       ['RANGO', grade],
@@ -1090,6 +1091,8 @@
       concertResultScreen.hidden = true;
       concertResultScreen.onclick = null;
     }
+    const menuButtonEl = message.querySelector('#menuReturnButton');
+    if (menuButtonEl) menuButtonEl.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); finishGalleryLevel(); }, {once:true});
     if (!storyCampaignActive) {
       message.querySelector('#replayLevelButton').addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); start(); }, {once:true});
       message.style.cursor = '';
@@ -1097,9 +1100,6 @@
       return;
     }
     if (galleryLevelActive) {
-      message.querySelector('#galleryMenuButton').addEventListener('click', event => {
-        event.preventDefault(); event.stopPropagation(); finishGalleryLevel();
-      }, {once:true});
       message.style.cursor = 'default';
       setFeedback(outcome === 'defeat' ? 'DERROTA' : 'NIVEL COMPLETADO', outcome === 'defeat' ? '#ff687e' : undefined);
       return;
